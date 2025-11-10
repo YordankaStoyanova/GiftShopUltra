@@ -1,5 +1,5 @@
 # GiftShopUltra
 ## Ina Chanova
 ## Yordanka Stoyanova
-## Mari Taneva
+## Marie Taneva
 ## Maria Panayotova
