@@ -16,12 +16,12 @@ namespace BusinessLayer
         {
         }
 
-        public Product(string name, string brand, decimal price, int quantity)
+        public Product(string name, decimal price, int quantity)
         {
             Name = name;
             Price = price;
             Quantity = quantity;
-
+            Status = ProductStatus.InStock;
         }
 
         [Key]

@@ -23,7 +23,7 @@ namespace TestLayer
         public async Task CreateProduct()
         {
 
-            Product product = new Product("Phone", "Apple", 1500, 1);
+            Product product = new Product("Phone", 1500, 1);
             int productsBefore = TestManager.dbContext.Products.Count();
 
             await productContext.Create(product);
@@ -39,7 +39,7 @@ namespace TestLayer
         public async Task ReadProduct()
         {
 
-            Product newProduct = new Product("Phone", "Apple", 1500, 1);
+            Product newProduct = new Product("Phone", 1500, 1);
             await productContext.Create(newProduct);
 
             Product product = await productContext.Read(newProduct.Id);
@@ -50,7 +50,7 @@ namespace TestLayer
         [Test]
         public async Task ReadAllProduct()
         {
-            Product newProduct = new Product("Phone", "Apple", 1500, 1);
+            Product newProduct = new Product("Phone", 1500, 1);
             int productBefore = TestManager.dbContext.Products.Count();
 
             int productAfter = (await productContext.ReadAll()).Count;
@@ -61,7 +61,7 @@ namespace TestLayer
         [Test]
         public async Task UpdateProduct()
         {
-            Product newProduct = new Product("Phone", "Apple", 1500, 1);
+            Product newProduct = new Product("Phone", 1500, 1);
             await productContext.Create(newProduct);
 
             Product lastProduct = (await productContext.ReadAll()).Last();
@@ -76,7 +76,7 @@ namespace TestLayer
         [Test]
         public async Task DeleteProdcut()
         {
-            Product newProduct = new Product("Phone", "Apple", 1500, 1);
+            Product newProduct = new Product("Phone", 1500, 1);
 
             await productContext.Create(newProduct);
 
