@@ -4,77 +4,153 @@
 @{
     ViewData["Title"] = "Log in";
 }
+<style>
+    :root {
+        --primary: #4361ee;
+        --primary-light: #3f37c9;
+        --text: #2b2d42;
+        --light: #f8f9fa;
+        --border: #e0e0e0;
+    }
 
-<h1>@ViewData["Title"]</h1>
-<div class="row">
-    <div class="col-md-4">
-        <section>
-            <form id="account" method="post">
-                <h2>Use a local account to log in.</h2>
-                <hr />
-                <div asp-validation-summary="ModelOnly" class="text-danger" role="alert"></div>
-                <div class="form-floating mb-3">
-                    <input asp-for="Input.Email" class="form-control" autocomplete="username" aria-required="true" placeholder="name@example.com" />
-                    <label asp-for="Input.Email" class="form-label">Email</label>
-                    <span asp-validation-for="Input.Email" class="text-danger"></span>
-                </div>
-                <div class="form-floating mb-3">
-                    <input asp-for="Input.Password" class="form-control" autocomplete="current-password" aria-required="true" placeholder="password" />
-                    <label asp-for="Input.Password" class="form-label">Password</label>
-                    <span asp-validation-for="Input.Password" class="text-danger"></span>
-                </div>
-                <div class="checkbox mb-3">
-                    <label asp-for="Input.RememberMe" class="form-label">
-                        <input class="form-check-input" asp-for="Input.RememberMe" />
-                        @Html.DisplayNameFor(m => m.Input.RememberMe)
-                    </label>
-                </div>
-                <div>
-                    <button id="login-submit" type="submit" class="w-100 btn btn-lg btn-primary">Log in</button>
-                </div>
-                <div>
-                    <p>
-                        <a id="forgot-password" asp-page="./ForgotPassword">Forgot your password?</a>
-                    </p>
-                    <p>
-                        <a asp-page="./Register" asp-route-returnUrl="@Model.ReturnUrl">Register as a new user</a>
-                    </p>
-                    <p>
-                        <a id="resend-confirmation" asp-page="./ResendEmailConfirmation">Resend email confirmation</a>
-                    </p>
-                </div>
-            </form>
-        </section>
-    </div>
-    <div class="col-md-6 col-md-offset-2">
-        <section>
-            <h3>Use another service to log in.</h3>
-            <hr />
-            @{
-                if ((Model.ExternalLogins?.Count ?? 0) == 0)
-                {
-                    <div>
-                        <p>
-                            There are no external authentication services configured. See this <a href="https://go.microsoft.com/fwlink/?LinkID=532715">article
-                            about setting up this ASP.NET application to support logging in via external services</a>.
-                        </p>
-                    </div>
-                }
-                else
-                {
-                    <form id="external-account" asp-page="./ExternalLogin" asp-route-returnUrl="@Model.ReturnUrl" method="post" class="form-horizontal">
-                        <div>
-                            <p>
-                                @foreach (var provider in Model.ExternalLogins!)
-                                {
-                                    <button type="submit" class="btn btn-primary" name="provider" value="@provider.Name" title="Log in using your @provider.DisplayName account">@provider.DisplayName</button>
-                                }
-                            </p>
+    .auth-container {
+        width: 100%;
+        max-width: 400px;
+        background: white;
+        border-radius: 16px 16px 0 0;
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+        overflow: hidden;
+        margin: 0 auto;
+    }
+
+    .auth-tabs {
+        display: flex;
+        position: relative;
+    }
+
+    .auth-tab {
+        flex: 1;
+        text-align: center;
+        padding: 1.25rem;
+        font-weight: 600;
+        font-size: 1.1rem;
+        color: #666;
+        cursor: pointer;
+        transition: all 0.3s ease;
+        position: relative;
+        z-index: 1;
+    }
+
+    .auth-tab.active {
+        color: var(--primary);
+    }
+
+    .indicator {
+        position: absolute;
+        bottom: 0;
+        left: 0;
+        height: 3px;
+        width: 50%;
+        background-color: var(--primary);
+        border-radius: 3px 0 0 3px;
+        transition: all 0.3s ease;
+    }
+
+    .auth-tab:nth-child(2).active ~ .indicator {
+        transform: translateX(100%);
+        border-radius: 0 3px 3px 0;
+    }
+
+    /* Card styling that matches the tabs */
+    .form-card {
+        background: white;
+        border-radius: 0 0 16px 16px;
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+        padding: 2rem;
+        margin: 0 auto;
+        max-width: 400px;
+        position: relative;
+        z-index: 1;
+    }
+
+    /* Maintain all existing card-3d styles */
+    .card-3d-wrap {
+        perspective: 1000px;
+        width: 100%;
+        max-width: 400px;
+        margin: 0 auto;
+    }
+
+    .card-3d-wrapper {
+        transform-style: preserve-3d;
+        position: relative;
+    }
+
+    .card-front {
+        backface-visibility: hidden;
+        transform-style: preserve-3d;
+        transition: all 0.8s ease;
+    }
+</style>
+
+<div class="section">
+    <div class="container">
+        <div class="row full-height justify-content-center">
+            <div class="col-12 text-center align-self-center py-5">
+                <div class="section pb-5 pt-5 pt-sm-2 text-center">
+                    <!-- Tabs Container -->
+                    <div class="auth-container">
+                        <div class="auth-tabs">
+                            <a asp-area="Identity" asp-page="/Account/Login" class="auth-tab active" data-tab="login">Login</a>
+                            <a asp-area="Identity" asp-page="/Account/Register" class="auth-tab" data-tab="signup">
+                                Sign
+                                Up
+                            </a>
+                            <div class="indicator"></div>
                         </div>
-                    </form>
-                }
-            }
-        </section>
+                    </div>
+
+                    <!-- Form Card - Matches with tabs -->
+                    <div class="form-card">
+                        <div class="card-3d-wrap mx-auto">
+                            <div class="card-3d-wrapper">
+                                <!-- Login Form -->
+                                <div class="card-front">
+                                    <div class="center-wrap">
+                                        <div class="section text-center">
+                                            <form id="account" method="post">
+                                                <h4 class="mb-4 pb-3">Log In</h4>
+                                                <div class="form-group">
+                                                    <input asp-for="Input.Email" class="form-style"
+                                                           placeholder="Email" />
+                                                    <span asp-validation-for="Input.Email" class="text-danger"></span>
+                                                    <i class="input-icon uil uil-at"></i>
+                                                </div>
+                                                <div class="form-group mt-2">
+                                                    <input asp-for="Input.Password" class="form-style"
+                                                           placeholder="Password" />
+                                                    <span asp-validation-for="Input.Password"
+                                                          class="text-danger"></span>
+                                                    <i class="input-icon uil uil-lock-alt"></i>
+                                                </div>
+                                                <p class="mb-0 mt-4 text-end">
+                                                    <a id="forgot-password"
+                                                       asp-page="./ForgotPassword">
+                                                        Forgot your
+                                                        password?
+                                                    </a>
+                                                </p>
+                                                <button type="submit" class="btn btn-primary mt-4">Submit</button>
+                                            </form>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
     </div>
 </div>
 
