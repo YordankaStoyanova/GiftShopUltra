@@ -33,7 +33,7 @@ public class Startup
         //services.AddScoped(typeof(MVCDbContext));
 
         services.AddDbContext<GiftShopUltraDbContext>(options =>
-            options.UseSqlite("Data Source=../DataLayer/gift_shop.db3").EnableSensitiveDataLogging());
+            options.UseSqlite("Data Source=../DataLayer/gift_shop_ultra.db3").EnableSensitiveDataLogging());
 
         services.AddIdentity<User, IdentityRole>(options => options.SignIn.RequireConfirmedAccount = false)
             .AddEntityFrameworkStores<GiftShopUltraDbContext>()

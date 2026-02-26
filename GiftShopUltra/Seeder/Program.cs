@@ -22,7 +22,7 @@ namespace Seeder
                 options.Password.RequiredLength = 5;
 
                 var builder = new DbContextOptionsBuilder<GiftShopUltraDbContext>();
-                builder.UseSqlite("DataSource=../../../../DataLayer/gift_shop.db3");
+                builder.UseSqlite("DataSource=../../../../DataLayer/gift_shop_ultra.db3");
 
                 var dbContext = new GiftShopUltraDbContext(builder.Options);
                 var userManager = new UserManager<User>(

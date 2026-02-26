@@ -1,123 +1,86 @@
-﻿// Licensed to the .NET Foundation under one or more agreements.
-// The .NET Foundation licenses this file to you under the MIT license.
-#nullable disable
+﻿using Microsoft.AspNetCore.Mvc.Rendering;
 
-using System;
-using Microsoft.AspNetCore.Mvc.Rendering;
+namespace MVC.Areas.Identity.Pages.Account.Manage;
 
-namespace  MVC.Areas.Identity.Pages.Account.Manage
+public static class ManageNavPages
 {
-    /// <summary>
-    ///     This API supports the ASP.NET Core Identity default UI infrastructure and is not intended to be used
-    ///     directly from your code. This API may change or be removed in future releases.
-    /// </summary>
-    public static class ManageNavPages
+    public static string Index => "Index";
+
+    public static string ChangePassword => "ChangePassword";
+
+    public static string DownloadPersonalData => "DownloadPersonalData";
+
+    public static string DeletePersonalData => "DeletePersonalData";
+
+    public static string AccountDetails => "AccountDetails";
+
+    public static string PersonalData => "PersonalData";
+
+    public static string Orders => "Orders";
+    public static string OrdersAdmin => "OrdersAdmin";
+    public static string Feedbacks => "Feedbacks";
+    public static string FeedbacksAdmin => "FeedbacksAdmin";
+    public static string ProductsAdmin => "ProductsAdmin";
+
+    public static string IndexNavClass(ViewContext viewContext)
     {
-        /// <summary>
-        ///     This API supports the ASP.NET Core Identity default UI infrastructure and is not intended to be used
-        ///     directly from your code. This API may change or be removed in future releases.
-        /// </summary>
-        public static string Index => "Index";
+        return PageNavClass(viewContext, Index);
+    }
 
-        /// <summary>
-        ///     This API supports the ASP.NET Core Identity default UI infrastructure and is not intended to be used
-        ///     directly from your code. This API may change or be removed in future releases.
-        /// </summary>
-        public static string Email => "Email";
+    public static string ChangePasswordNavClass(ViewContext viewContext)
+    {
+        return PageNavClass(viewContext, ChangePassword);
+    }
 
-        /// <summary>
-        ///     This API supports the ASP.NET Core Identity default UI infrastructure and is not intended to be used
-        ///     directly from your code. This API may change or be removed in future releases.
-        /// </summary>
-        public static string ChangePassword => "ChangePassword";
+    public static string DownloadPersonalDataNavClass(ViewContext viewContext)
+    {
+        return PageNavClass(viewContext, DownloadPersonalData);
+    }
 
-        /// <summary>
-        ///     This API supports the ASP.NET Core Identity default UI infrastructure and is not intended to be used
-        ///     directly from your code. This API may change or be removed in future releases.
-        /// </summary>
-        public static string DownloadPersonalData => "DownloadPersonalData";
+    public static string DeletePersonalDataNavClass(ViewContext viewContext)
+    {
+        return PageNavClass(viewContext, DeletePersonalData);
+    }
 
-        /// <summary>
-        ///     This API supports the ASP.NET Core Identity default UI infrastructure and is not intended to be used
-        ///     directly from your code. This API may change or be removed in future releases.
-        /// </summary>
-        public static string DeletePersonalData => "DeletePersonalData";
+    public static string OrdersNavClass(ViewContext viewContext)
+    {
+        return PageNavClass(viewContext, Orders);
+    }
 
-        /// <summary>
-        ///     This API supports the ASP.NET Core Identity default UI infrastructure and is not intended to be used
-        ///     directly from your code. This API may change or be removed in future releases.
-        /// </summary>
-        public static string ExternalLogins => "ExternalLogins";
+    public static string OrdersAdminNavClass(ViewContext viewContext)
+    {
+        return PageNavClass(viewContext, OrdersAdmin);
+    }
 
-        /// <summary>
-        ///     This API supports the ASP.NET Core Identity default UI infrastructure and is not intended to be used
-        ///     directly from your code. This API may change or be removed in future releases.
-        /// </summary>
-        public static string PersonalData => "PersonalData";
+    public static string FeedbacksNavClass(ViewContext viewContext)
+    {
+        return PageNavClass(viewContext, Feedbacks);
+    }
 
-        /// <summary>
-        ///     This API supports the ASP.NET Core Identity default UI infrastructure and is not intended to be used
-        ///     directly from your code. This API may change or be removed in future releases.
-        /// </summary>
-        public static string TwoFactorAuthentication => "TwoFactorAuthentication";
+    public static string FeedbacksAdminNavClass(ViewContext viewContext)
+    {
+        return PageNavClass(viewContext, FeedbacksAdmin);
+    }
 
-        /// <summary>
-        ///     This API supports the ASP.NET Core Identity default UI infrastructure and is not intended to be used
-        ///     directly from your code. This API may change or be removed in future releases.
-        /// </summary>
-        public static string IndexNavClass(ViewContext viewContext) => PageNavClass(viewContext, Index);
+    public static string PersonalDataNavClass(ViewContext viewContext)
+    {
+        return PageNavClass(viewContext, PersonalData);
+    }
 
-        /// <summary>
-        ///     This API supports the ASP.NET Core Identity default UI infrastructure and is not intended to be used
-        ///     directly from your code. This API may change or be removed in future releases.
-        /// </summary>
-        public static string EmailNavClass(ViewContext viewContext) => PageNavClass(viewContext, Email);
+    public static string AccountDetailsNavClass(ViewContext viewContext)
+    {
+        return PageNavClass(viewContext, AccountDetails);
+    }
 
-        /// <summary>
-        ///     This API supports the ASP.NET Core Identity default UI infrastructure and is not intended to be used
-        ///     directly from your code. This API may change or be removed in future releases.
-        /// </summary>
-        public static string ChangePasswordNavClass(ViewContext viewContext) => PageNavClass(viewContext, ChangePassword);
+    public static string ProductsAdminNavClass(ViewContext viewContext)
+    {
+        return PageNavClass(viewContext, ProductsAdmin);
+    }
 
-        /// <summary>
-        ///     This API supports the ASP.NET Core Identity default UI infrastructure and is not intended to be used
-        ///     directly from your code. This API may change or be removed in future releases.
-        /// </summary>
-        public static string DownloadPersonalDataNavClass(ViewContext viewContext) => PageNavClass(viewContext, DownloadPersonalData);
-
-        /// <summary>
-        ///     This API supports the ASP.NET Core Identity default UI infrastructure and is not intended to be used
-        ///     directly from your code. This API may change or be removed in future releases.
-        /// </summary>
-        public static string DeletePersonalDataNavClass(ViewContext viewContext) => PageNavClass(viewContext, DeletePersonalData);
-
-        /// <summary>
-        ///     This API supports the ASP.NET Core Identity default UI infrastructure and is not intended to be used
-        ///     directly from your code. This API may change or be removed in future releases.
-        /// </summary>
-        public static string ExternalLoginsNavClass(ViewContext viewContext) => PageNavClass(viewContext, ExternalLogins);
-
-        /// <summary>
-        ///     This API supports the ASP.NET Core Identity default UI infrastructure and is not intended to be used
-        ///     directly from your code. This API may change or be removed in future releases.
-        /// </summary>
-        public static string PersonalDataNavClass(ViewContext viewContext) => PageNavClass(viewContext, PersonalData);
-
-        /// <summary>
-        ///     This API supports the ASP.NET Core Identity default UI infrastructure and is not intended to be used
-        ///     directly from your code. This API may change or be removed in future releases.
-        /// </summary>
-        public static string TwoFactorAuthenticationNavClass(ViewContext viewContext) => PageNavClass(viewContext, TwoFactorAuthentication);
-
-        /// <summary>
-        ///     This API supports the ASP.NET Core Identity default UI infrastructure and is not intended to be used
-        ///     directly from your code. This API may change or be removed in future releases.
-        /// </summary>
-        public static string PageNavClass(ViewContext viewContext, string page)
-        {
-            var activePage = viewContext.ViewData["ActivePage"] as string
-                ?? System.IO.Path.GetFileNameWithoutExtension(viewContext.ActionDescriptor.DisplayName);
-            return string.Equals(activePage, page, StringComparison.OrdinalIgnoreCase) ? "active" : null;
-        }
+    private static string PageNavClass(ViewContext viewContext, string page)
+    {
+        var activePage = viewContext.ViewData["ActivePage"] as string
+                         ?? Path.GetFileNameWithoutExtension(viewContext.ActionDescriptor.DisplayName);
+        return string.Equals(activePage, page, StringComparison.OrdinalIgnoreCase) ? "active" : null;
     }
 }

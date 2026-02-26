@@ -1,4 +1,4 @@
-﻿@import url("https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap");
+﻿/*@import url("https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap");
 @import url("font-awesome.min.css");
 
 body {
@@ -11,10 +11,10 @@ input[type=number]::-webkit-inner-spin-button,
 input[type=number]::-webkit-outer-spin-button {
     -webkit-appearance: none;
     margin: 0;
-}
+}*/
 
 /* Firefox */
-input[type=number] {
+/*input[type=number] {
     -moz-appearance: textfield;
 }
 
@@ -68,10 +68,10 @@ input[type=number] {
         -ms-flex-align: center;
         align-items: center;
         text-align: center;
-    }
+    }*/
 
 /*header section*/
-.hero_area {
+/*.hero_area {
     padding: 0 45px;
 }
 
@@ -241,10 +241,10 @@ a:focus {
 
         .user_option a span {
             margin-left: 5px;
-        }
+        }*/
 
 /*end header section*/
-.slider_section .slider_container {
+/*.slider_section .slider_container {
     color: #fefefe;
     background-color: #000000;
     background-color: #f89cab;
@@ -746,10 +746,10 @@ a:focus {
 
 .client_section .carousel-control-next {
     right: 0;
-}
+}*/
 
 /* info section */
-.info_section {
+/*.info_section {
     position: relative;
     background-color: #2d2d2d;
     color: #ffffff;
@@ -843,11 +843,11 @@ a:focus {
 
         .info_section .info_link-box a:hover span {
             color: #ffffff;
-        }
+        }*/
 
 /* end info section */
 /* footer section*/
-.footer_section {
+/*.footer_section {
     margin-top: 45px;
     font-weight: 500;
 }
@@ -862,7 +862,7 @@ a:focus {
 
     .footer_section a {
         color: #cbc9c9;
-    }
+    }*/
 
 /* end footer section*/
 /*# sourceMappingURL=style.css.map */
@@ -870,7 +870,7 @@ a:focus {
 /* Please ❤ this if you like it! */
 
 
-@import url('https://fonts.googleapis.com/css?family=Poppins:400,500,600,700,800,900');
+/*@import url('https://fonts.googleapis.com/css?family=Poppins:400,500,600,700,800,900');
 
 body {
     font-family: 'Poppins', sans-serif;
@@ -1190,4 +1190,4 @@ h6 span {
     color: #fff;
     border: none;
     outline: none;
-}
+}*/
